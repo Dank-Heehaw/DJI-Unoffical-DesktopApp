@@ -1,0 +1,20 @@
+{
+  "name": "djiunofficaldesktopapp",
+  "version": "1.0.0",
+  "description": "unoffical desktop app for dji mic (potentionally expeanded to more)",
+  "homepage": "https://github.com/Dank-Heehaw/DJIUnofficalDesktopApp#readme",
+  "bugs": {
+    "url": "https://github.com/Dank-Heehaw/DJIUnofficalDesktopApp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dank-Heehaw/DJIUnofficalDesktopApp.git"
+  },
+  "license": "ISC",
+  "author": "abdul waheed khan sowdagar",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
