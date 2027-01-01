@@ -1,27 +1,64 @@
-// Project Notes
+# DJI Mic Mini unofficial desktop app
 
-Approach:  
+Native Windows controller for a DJI Mic Mini / Mic Mini 2 receiver. It talks to the receiver over USB, shows live status, and changes the usual settings without DJI Mimo.
 
-1) I started by asking the AI to sanity-check the idea (reverse engineer android application, build windows application that follows the same conventions) and lay out a plan rather than diving in blindly. 
-2) Then, I grabbed the official Android APK, used REA (https://github.com/morluto/rea) to unpack/analyze it, and had the AI agent figure out how the app communicates with the headphones.
-Back then, Claude didn't have all the restrictions it has now; if I were doing it today, I'd probably use Gemini Neon or Deepseek V4.1 Flash 1214. I do want to mention that I originally built it as a native desktop application 
-(Rust + egui) and only added the web app later as a stopgap for Linux support 
-(going native first is much easier for the AI to test and iterate on directly). 
+This project is not affiliated with DJI.
 
-Connectivity: Just make sure the DJI mic is paired to your computer, and check whether it communicates over USB or Bluetooth so you know which browser API to target (e.g., WebUSB vs. Web Bluetooth).
+## What it does
 
-Risks: Android apps are usually straightforward to read, so if you can clearly trace the protocol, the risks are minimal. However, if the device accepts malformed writes without validating them, there's always a chance of bricking it.
-Firmware: No firmware reverse engineering was needed. The AI only reverse-engineered how the companion app communicates with the headphones.
+- Finds a Mic Mini family receiver (`2CA3:4011`)
+- Reads live status: link, firmware, battery, audio level, gain dial, toggles
+- Writes safe settings: noise cancel, low cut, stereo, safety track, clip limiter, auto-off, LEDs, camera power, voice tone
 
-Before releasing mine, I tested everything thoroughly on my own, to make sure there are no weird behaviors or bugs. I'd definitely recommend you do the same, especially if there are commands that change settings or write state, before publicly releasing it.
+Firmware updates, reboot, factory reset, and other destructive commands are not implemented.
 
-I think that's all. If you run into anything or have more questions, you can always contact me, I'll be here.
+## Hardware path
 
+Settings travel over USB to the **receiver**, not over Bluetooth to a transmitter. A transmitter paired to Windows as a headset can carry audio, but it does not expose this control channel.
 
-REA Markdown
+On Windows the receiver is a composite USB device:
 
+- Interface 0: HID
+- Interface 1 / 3: USB audio
+- Interface 6: vendor control channel (bulk OUT `0x06`, IN `0x86`)
 
+Recording works with the stock Windows audio driver. Changing settings needs WinUSB on **Interface 6 only**. Do not replace the drivers on Interface 0 or the audio interfaces.
 
+## Build and run
 
-Credits to Bogdan-Mihai Mosteanu for his help and advice
+```powershell
+cargo run
+```
 
+USB probe without opening the window:
+
+```powershell
+cargo run -- --probe
+```
+
+## Tests
+
+```powershell
+cargo test
+```
+
+## Protocol notes
+
+The receiver speaks DJI DUML frames on the control interface. Community documentation of that wire protocol was used as a reference; this app is an independent implementation.
+
+## Original project notes
+
+The notes below are the starting brief for this repo.
+
+Approach:
+
+1. Sanity-check the idea and lay out a plan rather than diving in blindly.
+2. Start from the official Android APK and the companion-app protocol, then build a native desktop app.
+
+Connectivity: pair or plug in the DJI mic and confirm whether the control path is USB or Bluetooth.
+
+Risks: if the device accepts malformed writes without validating them, there is a chance of bad state. Test writes on your own hardware before sharing a build.
+
+Firmware: the first version does not reverse-engineer or flash firmware.
+
+Credits to Bogdan-Mihai Mosteanu for his help and advice.

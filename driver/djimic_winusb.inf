@@ -1,0 +1,36 @@
+; Binds Microsoft winusb.sys to the DJI Mic Mini control interface only.
+; Hardware id: USB\VID_2CA3&PID_4011&MI_06
+; Audio (MI_01) and HID (MI_00) are not listed.
+
+[Version]
+Signature = "$Windows NT$"
+Class = USBDevice
+ClassGuid = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider = %PROVIDER%
+DriverVer = 01/01/2027,1.0.0.0
+CatalogFile = djimic_winusb.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%PROVIDER% = DJIMic,NTamd64
+
+[DJIMic.NTamd64]
+%DEVICE% = DJIMic_Install, USB\VID_2CA3&PID_4011&MI_06
+
+[DJIMic_Install.NT]
+Include = winusb.inf
+Needs = WINUSB.NT
+
+[DJIMic_Install.NT.Services]
+Include = winusb.inf
+Needs = WINUSB.NT.Services
+
+[DJIMic_Install.NT.HW]
+AddReg = DJIMic_HW
+
+[DJIMic_HW]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{A5DCBF10-6530-11D2-901F-00C04FB951ED}"
+
+[Strings]
+PROVIDER = "DJI Mic Desktop"
+DEVICE = "DJI Mic Mini Control"

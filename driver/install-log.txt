@@ -1,0 +1,10 @@
+install started
+02:03:50 created cert 5A78977DC7702C5BF1150D9A67EC4002DD344881
+02:03:50 trusted in Cert:\LocalMachine\Root
+02:03:50 trusted in Cert:\LocalMachine\TrustedPublisher
+02:03:50 signature Valid Signature verified.
+02:03:50 pnputil install
+02:03:50 pnputil exit 0
+02:03:54 control OK CM_PROB_NONE USB\VID_2CA3&PID_4011&MI_06\8&18F74E0F&0&0006
+02:03:54 audio OK CM_PROB_NONE USB\VID_2CA3&PID_4011&MI_01\8&18F74E0F&0&0001
+02:03:54 OK
